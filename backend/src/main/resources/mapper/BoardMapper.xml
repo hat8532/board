@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.board.backend.BoardMapper">
+
+    <select id="tree" resultType="com.board.backend.BoardDTO">
+        WITH RECURSIVE tree AS (
+        SELECT BOARD_NO, PARENT_NO, TITLE, USERNAME, CREATED_AT,
+        0 AS depth,
+        CAST(CONCAT(DATE_FORMAT(CREATED_AT, '%Y%m%d%H%i%s'), LPAD(BOARD_NO, 19, '0')) AS CHAR(4000)) AS path
+        FROM board
+        WHERE BOARD_NO = #{boardNo}
+        UNION ALL
+        SELECT b.BOARD_NO, b.PARENT_NO, b.TITLE, b.USERNAME, b.CREATED_AT,
+        t.depth + 1,
+        CONCAT(t.path, '/', DATE_FORMAT(b.CREATED_AT, '%Y%m%d%H%i%s'), LPAD(b.BOARD_NO, 19, '0'))
+        FROM board b
+        JOIN tree t ON b.PARENT_NO = t.BOARD_NO
+        )
+        SELECT BOARD_NO, PARENT_NO, TITLE, USERNAME, CREATED_AT, depth
+        FROM tree
+        ORDER BY path
+    </select>
+
+    <insert id="create" parameterType="com.board.backend.BoardDTO"
+            useGeneratedKeys="true" keyProperty="boardNo">
+        INSERT INTO board (PARENT_NO, TITLE, USERNAME, CONTENT)
+        VALUES (#{parentNo, jdbcType=BIGINT}, #{title}, #{username}, #{content})
+    </insert>
+
+    <select id="list" resultType="com.board.backend.BoardDTO">
+        SELECT BOARD_NO, TITLE, USERNAME, CREATED_AT
+        FROM board
+        WHERE PARENT_NO IS NULL
+        ORDER BY CREATED_AT DESC, BOARD_NO DESC
+        LIMIT #{limit} OFFSET #{offset}
+    </select>
+
+    <select id="count" resultType="int">
+        SELECT COUNT(*)
+        FROM board
+        WHERE PARENT_NO IS NULL
+    </select>
+
+    <select id="selectById" resultType="com.board.backend.BoardDTO">
+        SELECT BOARD_NO, PARENT_NO, TITLE, USERNAME, CONTENT, CREATED_AT
+        FROM board
+        WHERE BOARD_NO = #{boardNo}
+    </select>
+</mapper>

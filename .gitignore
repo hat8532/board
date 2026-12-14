@@ -1,0 +1,20 @@
+# IDE
+.idea/
+*.iml
+
+# build / dependency
+backend/build/
+backend/.gradle/
+frontend/node_modules/
+frontend/dist/
+
+# logs
+*.log
+
+# 개인 학습용 문서(제출 제외)
+docs/*_제출제외.*
+
+# 편집기, 파일 도구가 만드는 파일
+.vscode/
+.gradle/
+out/

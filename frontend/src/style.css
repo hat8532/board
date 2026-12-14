@@ -1,0 +1,29 @@
+:root { color-scheme: light; }
+body { margin: 0; font-family: 'Malgun Gothic', system-ui, sans-serif; background: #f6f7f9; color: #222; }
+a { color: #1a5fb4; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 24px 16px 60px; text-align: left; }
+header h1 { margin: 0 0 4px; font-size: 24px; }
+header h1 a { color: #1b2a4a; }
+.muted { color: #777; font-size: 13px; }
+.error { color: #c0272d; margin: 6px 0; }
+.bar { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; }
+button { padding: 6px 14px; border: 1px solid #1a5fb4; background: #1a5fb4; color: #fff; border-radius: 4px; cursor: pointer; }
+button.secondary { background: #fff; color: #333; border-color: #bbb; }
+button.small { padding: 2px 8px; font-size: 12px; }
+button:disabled { opacity: 0.4; cursor: default; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { padding: 9px 10px; border-bottom: 1px solid #e3e5e8; text-align: left; font-size: 14px; }
+th { background: #eef1f6; }
+.pager { display: flex; gap: 4px; justify-content: center; margin-top: 16px; }
+.pager button { background: #fff; color: #333; border-color: #ccc; }
+.pager button.active { background: #1a5fb4; color: #fff; border-color: #1a5fb4; }
+.form { background: #fff; border: 1px solid #dfe2e6; border-radius: 6px; padding: 14px; margin: 10px 0; }
+.form label { display: block; font-size: 13px; margin: 8px 0 3px; }
+.form input, .form textarea { width: 100%; box-sizing: border-box; padding: 7px; border: 1px solid #bbb; border-radius: 4px; font: inherit; }
+.actions { display: flex; gap: 6px; margin-top: 10px; }
+.content { background: #fff; border: 1px solid #e3e5e8; border-radius: 6px; padding: 12px; white-space: pre-wrap; }
+.tree { list-style: none; padding: 0; margin: 0; }
+.tree li { margin-top: 6px; }
+.row { background: #fff; border: 1px solid #e3e5e8; border-radius: 6px; padding: 8px 10px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.badge { background: #e8f0fc; color: #1a5fb4; font-size: 12px; padding: 1px 6px; border-radius: 10px; }
